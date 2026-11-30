@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saks &amp; Silke – frisør på Rjukan (demo)</title>
+<meta name="description" content="Frisør på Rjukan: klipp, farge, balayage, bryllupshår og herreklipp. Bestill time på nett.">
+<meta name="robots" content="noindex">
+<script>
+  // .js skjuler ting som skal animeres inn. Failsafe: hvis animasjonsskriptet ikke starter innen 4 s, vises alt.
+  document.documentElement.classList.add('js');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('still');
+  window.__failsafe = setTimeout(function () { document.documentElement.classList.add('no-anim'); }, 4000);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<style>
+:root{
+  --bg:#0f0d0c;--bg2:#171412;--ink:#f3ece4;--mute:#a39a90;--line:rgba(243,236,228,.12);
+  --rose:#e2ae98;--rose2:#c98b74;--cream:#efe6da;--dark:#1b1715;
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);--pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--rose);color:var(--dark)}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.it{font-style:italic;color:var(--rose)}
+.eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.wrap{padding:0 var(--pad)}
+section{position:relative}
+.img-fallback{background:linear-gradient(135deg,#3a2c26,#1b1715)}
+
+/* demo + nav */
+.demo{position:relative;z-index:60;background:var(--rose);color:var(--dark);font-size:.8rem;text-align:center;padding:.45em 1em}
+.demo a{text-decoration:underline}
+nav{position:fixed;top:30px;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);mix-blend-mode:difference;transition:top .3s}
+nav.scrolled{top:0}
+.logo{font-family:var(--serif);font-size:1.6rem;line-height:1}
+.logo i{color:var(--rose)}
+.nav-links{display:flex;gap:2rem;align-items:center;font-size:.9rem}
+.nav-links a{position:relative}
+.nav-links a:not(.pill)::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav-links a:not(.pill):hover::after{transform:scaleX(1);transform-origin:left}
+.pill{border:1px solid currentColor;border-radius:999px;padding:.55em 1.2em}
+@media(max-width:760px){.nav-links a:not(.pill){display:none}}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:var(--dark);display:none;align-items:flex-end;justify-content:space-between;padding:var(--pad);color:var(--cream)}
+.js:not(.still):not(.no-anim) #loader{display:flex}
+#loader .serif{font-size:clamp(2.4rem,7vw,6rem);line-height:1}
+#loader .count{font-family:var(--serif);font-size:clamp(4rem,14vw,12rem);line-height:.8;color:var(--rose)}
+
+/* custom cursor */
+.cursor,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:90;border-radius:50%;display:none}
+.cursor{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--rose)}
+.cursor-ring{width:44px;height:44px;margin:-22px 0 0 -22px;border:1px solid rgba(226,174,152,.6);display:none;align-items:center;justify-content:center;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dark);transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s}
+.cursor-ring.big{width:90px;height:90px;margin:-45px 0 0 -45px;background:var(--rose);border-color:var(--rose)}
+.cursor-ring span{opacity:0;transition:opacity .2s}
+.cursor-ring.big span{opacity:1}
+.has-cursor .cursor{display:block}.has-cursor .cursor-ring{display:flex}
+.has-cursor,.has-cursor a,.has-cursor button{cursor:none}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;gap:var(--pad);align-items:center;padding:120px var(--pad) var(--pad)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.2rem,min(8.4vw,12vh),9rem);line-height:.88;letter-spacing:-.03em}
+.line{display:block;overflow:hidden;padding-bottom:.06em}
+.line>span{display:block}
+.js:not(.still):not(.no-anim) .hero .line>span{transform:translateY(110%)}
+.hero-sub{display:flex;flex-direction:column;gap:1.4rem;align-items:flex-start;margin-top:1.6rem}
+.hero-sub p{max-width:26em;color:var(--mute)}
+.hero-media{position:relative;height:min(78vh,760px);border-radius:999px 999px 18px 18px;overflow:hidden}
+.hero-media img,.hero-media canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media canvas{opacity:0;transition:opacity .6s}
+.hero-media.gl canvas{opacity:1}
+.hero-media.gl img{opacity:0}
+.badge{position:absolute;left:24px;bottom:24px;width:130px;height:130px;z-index:3;display:grid;place-items:center;background:var(--rose);color:var(--dark);border-radius:50%}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
+.badge b{font-family:var(--serif);font-size:2rem;font-weight:400}
+@keyframes spin{to{transform:rotate(360deg)}}
+.still .badge svg{animation:none}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:120px}.hero-media{height:44vh;order:-1}.badge{left:auto;right:16px;bottom:16px;width:104px;height:104px}}
+
+/* knapper */
+.btn{position:relative;display:inline-flex;align-items:center;gap:.7em;background:var(--rose);color:var(--dark);border-radius:999px;padding:1.05em 1.8em;font-weight:600;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--cream);transform:translateY(101%);border-radius:inherit;transition:transform .5s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-ghost::before{background:var(--ink)}
+.btn-ghost:hover{color:var(--dark)}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);padding:1.4rem 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;will-change:transform}
+.marquee span{font-family:var(--serif);font-size:clamp(2.2rem,5vw,4.4rem);padding-right:.5em;line-height:1}
+.marquee span i{color:var(--rose)}
+.no-js-marquee .marquee-track,.still .marquee-track{animation:none}
+
+/* statement */
+.statement{padding:clamp(100px,16vw,220px) var(--pad)}
+.statement p{font-family:var(--serif);font-size:clamp(2rem,4.6vw,4.6rem);line-height:1.08;max-width:18em}
+.statement .w{display:inline-block}
+.statement-foot{display:flex;justify-content:space-between;margin-top:3rem;color:var(--mute);flex-wrap:wrap;gap:1rem}
+
+/* horisontal galleri */
+.looks{padding:clamp(60px,8vw,100px) 0}
+.looks-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;padding:0 var(--pad) 3rem;flex-wrap:wrap}
+.looks-head h2,.h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6vw,5.6rem);line-height:.95;letter-spacing:-.02em}
+.looks-viewport{overflow-x:auto;scrollbar-width:none}
+.looks-viewport::-webkit-scrollbar{display:none}
+.pinning .looks-viewport{overflow:visible}
+.looks-track{display:flex;gap:clamp(16px,2vw,28px);padding:0 var(--pad);width:max-content}
+.look{position:relative;width:clamp(260px,32vw,480px);flex:0 0 auto}
+.look:nth-child(even){margin-top:80px}
+.look .frame{overflow:hidden;border-radius:14px;aspect-ratio:3/4}
+.look img{width:120%;height:100%;object-fit:cover;max-width:none;margin-left:-10%;transition:transform 1s var(--ease)}
+.look:hover img{transform:scale(1.05)}
+.look figcaption{display:flex;justify-content:space-between;margin-top:.9rem;font-size:.9rem}
+.look figcaption span{color:var(--mute)}
+.look-end{width:clamp(260px,26vw,380px);flex:0 0 auto;align-self:center;padding:2rem}
+.look-end p{font-family:var(--serif);font-size:2.2rem;line-height:1.05;margin-bottom:1.6rem}
+
+/* tjenester */
+.services{padding:clamp(80px,12vw,160px) var(--pad)}
+.services .top{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);margin-bottom:3rem;align-items:end}
+.services .top p{color:var(--mute);max-width:28em}
+@media(max-width:760px){.services .top{grid-template-columns:1fr}}
+.svc{list-style:none;border-top:1px solid var(--line)}
+.svc li{display:grid;grid-template-columns:3rem 1fr auto auto;gap:1.5rem;align-items:baseline;padding:1.6rem 0;border-bottom:1px solid var(--line);position:relative;transition:padding .5s var(--ease),color .3s}
+.svc li:hover{padding-left:1rem;color:var(--rose)}
+.svc .n{color:var(--mute);font-size:.8rem}
+.svc h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.6vw,3rem);line-height:1}
+.svc .d{color:var(--mute);font-size:.9rem;max-width:22em}
+.svc .p{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+@media(max-width:760px){.svc li{grid-template-columns:1fr auto}.svc .n,.svc .d{display:none}}
+.svc-preview{position:fixed;top:0;left:0;width:260px;height:340px;margin:-170px 0 0 -130px;border-radius:12px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transform:scale(.6);transition:opacity .35s,transform .45s var(--ease)}
+.svc-preview.on{opacity:1;transform:scale(1)}
+.svc-preview img{width:100%;height:100%;object-fit:cover}
+.note{font-size:.8rem;color:var(--mute);margin-top:1.2rem}
+
+/* salongen + tall */
+.salon{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);padding:0 var(--pad) clamp(80px,12vw,160px);align-items:center}
+@media(max-width:860px){.salon{grid-template-columns:1fr}}
+.salon .ph{overflow:hidden;border-radius:18px;aspect-ratio:4/5}
+.salon .ph img{width:100%;height:120%;object-fit:cover;max-width:none}
+.salon p{color:var(--mute);margin-top:1.2rem;max-width:30em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem;border-top:1px solid var(--line);padding-top:2rem}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,5vw,4.4rem);line-height:1;color:var(--rose)}
+.stats span{font-size:.85rem;color:var(--mute)}
+
+/* anmeldelser */
+.reviews{background:var(--cream);color:var(--dark);padding:clamp(80px,12vw,160px) var(--pad);border-radius:28px 28px 0 0}
+.reviews .eyebrow{color:#7d6e63}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:3rem}
+@media(max-width:860px){.rgrid{grid-template-columns:1fr}}
+.rgrid blockquote{font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15}
+.rgrid cite{display:block;font-family:var(--sans);font-style:normal;font-size:.85rem;color:#7d6e63;margin-top:1.2rem}
+.reviews .note{color:#7d6e63}
+
+/* booking */
+.book{background:var(--cream);color:var(--dark);padding:0 var(--pad) clamp(80px,12vw,140px)}
+.book-inner{background:var(--dark);color:var(--ink);border-radius:28px;padding:clamp(32px,6vw,90px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px)}
+@media(max-width:860px){.book-inner{grid-template-columns:1fr}}
+.book h2{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,8vw,7.5rem);line-height:.9;letter-spacing:-.03em}
+.hours{list-style:none;margin-top:2.4rem;max-width:22rem}
+.hours li{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.hours li span:last-child{color:var(--mute)}
+form{display:grid;gap:14px;align-content:start}
+label{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:grid;gap:6px}
+input,select{font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:.7em 0;border-radius:0;width:100%;text-transform:none;letter-spacing:0}
+select option{color:#111}
+input:focus,select:focus{outline:none;border-bottom-color:var(--rose)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{display:none;color:var(--rose);font-weight:500}
+.magnetic{justify-self:start;margin-top:.6rem}
+
+footer{background:var(--cream);color:var(--dark);padding:0 var(--pad) 28px;overflow:hidden}
+.bigword{font-family:var(--serif);font-size:clamp(4rem,19vw,20rem);line-height:.8;letter-spacing:-.04em;white-space:nowrap;text-align:center}
+.bigword i{color:var(--rose2)}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#7d6e63;border-top:1px solid rgba(27,23,21,.15);padding-top:20px;margin-top:20px}
+.foot a{text-decoration:underline}
+
+/* generisk inntoning (samme mønster som tomrer.html) */
+.js:not(.still):not(.no-anim) [data-reveal]{opacity:0;transform:translateY(24px)}
+.js:not(.still):not(.no-anim) [data-reveal=fade]{transform:none}
+.js:not(.still):not(.no-anim) [data-reveal=scale]{transform:scale(.94)}
+.js [data-reveal]{transition:opacity .8s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+.js [data-reveal].in{opacity:1!important;transform:none!important}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="serif">Saks <i class="it">&amp;</i> Silke</div>
+  <div class="count">0</div>
+</div>
+
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span>Se</span></div>
+
+<div class="demo">Demo laget av <a href="/">MLF Digital</a> · navn, priser og omtaler er eksempler · foto: Unsplash</div>
+
+<nav id="nav">
+  <a class="logo" href="#top">Saks <i>&amp;</i> Silke</a>
+  <div class="nav-links">
+    <a href="#looks">Looks</a>
+    <a href="#tjenester">Priser</a>
+    <a href="#salongen">Salongen</a>
+    <a class="pill" href="#bestill">Bestill time</a>
+  </div>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <div class="eyebrow" data-reveal="fade">Frisør · Rjukan sentrum</div>
+    <h1 style="margin-top:1.2rem">
+      <span class="line"><span>Hår som får</span></span>
+      <span class="line"><span>folk til å</span></span>
+      <span class="line"><span><i class="it">snu seg.</i></span></span>
+    </h1>
+    <div class="hero-sub">
+      <p data-reveal>Klipp, farge og styling med tid til deg. Vi lytter først, klipper etterpå – og sender deg ut døra med hår du faktisk klarer å style selv.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;--i:1" data-reveal>
+        <a class="btn" href="#bestill">Bestill time <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#tjenester">Se priser</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-media img-fallback" data-cursor="Hei">
+    <img src="https://unsplash.com/photos/lW8Xh8Msiko/download?w=1400" alt="Kvinne med lange, glansfulle bølger" fetchpriority="high">
+    <canvas aria-hidden="true"></canvas>
+    <a class="badge" href="#bestill" aria-label="Bestill time">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text font-size="9.4" letter-spacing="2.6" fill="#1b1715" font-family="Inter,sans-serif"><textPath href="#c">BESTILL TIME · SAKS &amp; SILKE · </textPath></text></svg>
+      <b>↗</b>
+    </a>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Klipp <i>✦</i> Farge <i>✦</i> Balayage <i>✦</i> Bryllupshår <i>✦</i> Herreklipp <i>✦</i> Krøller <i>✦</i> </span>
+    <span>Klipp <i>✦</i> Farge <i>✦</i> Balayage <i>✦</i> Bryllupshår <i>✦</i> Herreklipp <i>✦</i> Krøller <i>✦</i> </span>
+  </div>
+</div>
+
+<section class="statement">
+  <div class="eyebrow" style="margin-bottom:2rem">Filosofien</div>
+  <p id="words">Godt hår handler ikke om trender. Det handler om å finne det som passer <i class="it">deg</i> – fjeset ditt, håret ditt og hverdagen din i Rjukan – og gjøre det enkelt å se bra ut hver dag.</p>
+  <div class="statement-foot"><span>— Teamet i Saks &amp; Silke</span><span>Siden 2014</span></div>
+</section>
+
+<section class="looks" id="looks">
+  <div class="looks-head">
+    <h2 data-reveal>Utvalgte <i class="it">looks</i></h2>
+    <p class="eyebrow" data-reveal="fade">Scroll →</p>
+  </div>
+  <div class="looks-viewport">
+    <div class="looks-track">
+      <figure class="look" data-cursor="Se"><div class="frame img-fallback"><img loading="lazy" src="https://unsplash.com/photos/5T_Z4oWWoMY/download?w=900" alt="Kvinne holder en lokk av bølget hår"></div><figcaption>Myke bølger <span>Styling</span></figcaption></figure>
+      <figure class="look" data-cursor="Se"><div class="frame img-fallback"><img loading="lazy" src="https://unsplash.com/photos/V2HDOQTJh3o/download?w=900" alt="Frisør klipper håret til en kunde"></div><figcaption>Presisjonsklipp <span>Klipp</span></figcaption></figure>
+      <figure class="look" data-cursor="Se"><div class="frame img-fallback"><img loading="lazy" src="https://unsplash.com/photos/2DDqluGVwZA/download?w=900" alt="Frisør føner håret til en kunde"></div><figcaption>Volum og glans <span>Føn</span></figcaption></figure>
+      <figure class="look" data-cursor="Se"><div class="frame img-fallback"><img loading="lazy" src="https://unsplash.com/photos/lW8Xh8Msiko/download?w=900" alt="Kvinne med lange brune bølger"></div><figcaption>Varm brunette <span>Farge</span></figcaption></figure>
+      <figure class="look" data-cursor="Se"><div class="frame img-fallback"><img loading="lazy" src="https://unsplash.com/photos/9gb8V2p1c-k/download?w=900" alt="Frisør holder en saks"></div><figcaption>Håndverket <span>Salongen</span></figcaption></figure>
+      <div class="look-end"><p>Klar for din <i class="it">neste</i> look?</p><a class="btn" href="#bestill">Bestill time</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="tjenester">
+  <div class="top">
+    <h2 class="h2" data-reveal>Tjenester <i class="it">&amp;</i> priser</h2>
+    <p data-reveal="fade">Alle priser er veiledende og inkluderer vask og styling. Vi gir alltid prisoverslag før vi starter.</p>
+  </div>
+  <ul class="svc">
+    <li data-img="https://unsplash.com/photos/V2HDOQTJh3o/download?w=600"><span class="n">01</span><div><h3>Dameklipp</h3></div><span class="d">Konsultasjon, vask, klipp og føn</span><span class="p">fra 690,-</span></li>
+    <li data-img="https://unsplash.com/photos/9gb8V2p1c-k/download?w=600"><span class="n">02</span><div><h3>Herreklipp</h3></div><span class="d">Klipp med saks og maskin, styling</span><span class="p">fra 450,-</span></li>
+    <li data-img="https://unsplash.com/photos/lW8Xh8Msiko/download?w=600"><span class="n">03</span><div><h3>Farge</h3></div><span class="d">Helfarge eller utvekst, med pleie</span><span class="p">fra 1 190,-</span></li>
+    <li data-img="https://unsplash.com/photos/5T_Z4oWWoMY/download?w=600"><span class="n">04</span><div><h3>Balayage</h3></div><span class="d">Frihåndslys for naturlig, myk overgang</span><span class="p">fra 2 290,-</span></li>
+    <li data-img="https://unsplash.com/photos/2DDqluGVwZA/download?w=600"><span class="n">05</span><div><h3>Bryllup &amp; fest</h3></div><span class="d">Prøveoppsett og styling på dagen</span><span class="p">fra 1 490,-</span></li>
+  </ul>
+  <p class="note">Eksempelpriser – byttes ut med salongens egne.</p>
+</section>
+<div class="svc-preview" aria-hidden="true"><img alt=""></div>
+
+<section class="salon" id="salongen">
+  <div class="ph img-fallback" data-reveal="scale"><img loading="lazy" src="https://unsplash.com/photos/ZY45fhFPYqM/download?w=1200" alt="Lys frisørsalong med stoler og speil"></div>
+  <div>
+    <div class="eyebrow" data-reveal="fade">Salongen</div>
+    <h2 class="h2" style="margin-top:1rem" data-reveal>Et rolig <i class="it">pusterom</i> midt i byen</h2>
+    <p data-reveal>Lys salong, god kaffe og frisører som tar seg tid. Vi bruker skånsomme produkter og gir deg tips du kan bruke hjemme – uten at du må kjøpe en hel hylle.</p>
+    <div class="stats">
+      <div data-reveal style="--i:1"><b data-count="12">12</b><span>år i Rjukan</span></div>
+      <div data-reveal style="--i:2"><b data-count="4.9" data-dec="1">4,9</b><span>snitt på omtaler</span></div>
+      <div data-reveal style="--i:3"><b data-count="3">3</b><span>frisører</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="eyebrow" data-reveal="fade">Kundene sier</div>
+  <div class="rgrid">
+    <figure data-reveal><blockquote>«Første gang noen har klippet håret mitt så det faktisk ligger fint dagen etter også.»</blockquote><cite>Eksempelkunde · Rjukan</cite></figure>
+    <figure data-reveal style="--i:1"><blockquote>«Balayagen ble helt nydelig – naturlig og myk, akkurat som jeg ville.»</blockquote><cite>Eksempelkunde · Atrå</cite></figure>
+    <figure data-reveal style="--i:2"><blockquote>«Brudehåret holdt hele natten. Tusen takk!»</blockquote><cite>Eksempelkunde · Miland</cite></figure>
+  </div>
+  <p class="note">Eksempeltekster – byttes ut med ekte omtaler.</p>
+</section>
+
+<section class="book" id="bestill">
+  <div class="book-inner">
+    <div>
+      <div class="eyebrow">Bestill time</div>
+      <h2 style="margin-top:1rem">Klar for <i class="it">nytt</i> hår?</h2>
+      <ul class="hours">
+        <li><span>Mandag–fredag</span><span>09–17</span></li>
+        <li><span>Torsdag</span><span>09–20</span></li>
+        <li><span>Lørdag</span><span>10–15</span></li>
+        <li><span>Telefon</span><a href="tel:+4700000000">000 00 000</a></li>
+      </ul>
+    </div>
+    <form id="skjema" novalidate>
+      <label>Navn<input name="navn" autocomplete="name" required></label>
+      <div class="row2">
+        <label>Telefon<input name="tlf" type="tel" autocomplete="tel" required></label>
+        <label>Ønsket dag<input name="dag" type="date"></label>
+      </div>
+      <label>Behandling
+        <select name="beh"><option>Dameklipp</option><option>Herreklipp</option><option>Farge</option><option>Balayage</option><option>Bryllup &amp; fest</option><option>Usikker – vil ha råd</option></select>
+      </label>
+      <button class="btn magnetic" type="submit">Send forespørsel <span aria-hidden="true">→</span></button>
+      <p class="ok" role="status">Takk! Vi ringer deg for å bekrefte timen.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="bigword" aria-hidden="true">Saks <i>&amp;</i> Silke</div>
+  <div class="foot">
+    <span>© <span id="yr">2026</span> Saks &amp; Silke · Rjukan</span>
+    <span>Foto fra Unsplash: Michael Guertin, Drew Hays, Farhad Ibrahimzade, Brooke Cagle, Daria Andriianova</span>
+    <span>Nettside av <a href="/">MLF Digital</a></span>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var still = root.classList.contains('still');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Bilder som ikke laster: behold den varme fallback-gradienten i stedet for et ødelagt ikon
+  document.querySelectorAll('img').forEach(function (im) {
+    im.addEventListener('error', function () { im.style.visibility = 'hidden'; });
+  });
+
+  // Skjema (demo): ingen backend, bare bekreftelse
+  var f = document.getElementById('skjema');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!f.navn.value.trim() || !f.tlf.value.trim()) { (f.navn.value.trim() ? f.tlf : f.navn).focus(); return; }
+    f.querySelector('.ok').style.display = 'block';
+  });
+
+  // Generisk inntoning – fungerer også uten GSAP
+  var rev = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+    rev.forEach(function (el) { io.observe(el); });
+  } else rev.forEach(function (el) { el.classList.add('in'); });
+
+  if (!window.gsap || !window.ScrollTrigger) return; // failsafe viser alt etter 4 s
+  clearTimeout(window.__failsafe);
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (still) { // redusert bevegelse: ingen loader, ingen smooth scroll, ingen pinning
+    gsap.set('#loader', { display: 'none' });
+    return;
+  }
+
+  // Myk scroll (Lenis) koblet til GSAP sin klokke
+  var lenis = new Lenis({ lerp: .09 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href'); var t = id.length > 1 && document.querySelector(id);
+      if (!t && id !== '#top') return;
+      e.preventDefault(); lenis.scrollTo(id === '#top' ? 0 : t, { offset: -20, duration: 1.4 });
+    });
+  });
+  var nav = document.getElementById('nav');
+  lenis.on('scroll', function (l) { nav.classList.toggle('scrolled', l.scroll > 40); });
+
+  // Loader → hero-tittel
+  var count = document.querySelector('#loader .count'), c = { v: 0 };
+  lenis.stop();
+  gsap.timeline()
+    .to(c, { v: 100, duration: 1.5, ease: 'power2.inOut', onUpdate: function () { count.textContent = Math.round(c.v); } })
+    .to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' })
+    .set('#loader', { display: 'none' })
+    .add(function () { lenis.start(); })
+    .to('.hero .line>span', { y: 0, duration: 1.3, stagger: .1, ease: 'expo.out' }, '-=.55')
+    .from('.hero-media', { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut' }, '<-.4');
+
+  // Parallax i hero-bildet
+  gsap.to('.hero-media img, .hero-media canvas', { yPercent: 12, scale: 1.08, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // Marquee som reagerer på scrollfart og -retning
+  var track = document.querySelector('.marquee-track'), mx = 0, dir = -1;
+  gsap.ticker.add(function () {
+    var v = lenis.velocity || 0;
+    if (v) dir = v > 0 ? -1 : 1;
+    mx += dir * (0.6 + Math.min(Math.abs(v), 40) * .25);
+    var half = track.scrollWidth / 2;
+    if (mx <= -half) mx += half; if (mx > 0) mx -= half;
+    track.style.transform = 'translateX(' + mx + 'px)';
+  });
+
+  // Ord som tennes mens man scroller
+  var p = document.getElementById('words');
+  (function split(node) {
+    Array.from(node.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (w) {
+          if (!w) return;
+          if (/^\s+$/.test(w)) frag.appendChild(document.createTextNode(w));
+          else { var s = document.createElement('span'); s.className = 'w'; s.textContent = w; frag.appendChild(s); }
+        });
+        node.replaceChild(frag, n);
+      } else if (n.nodeType === 1) split(n);
+    });
+  })(p);
+  gsap.fromTo('#words .w', { opacity: .14 }, { opacity: 1, stagger: .08, ease: 'none',
+    scrollTrigger: { trigger: '#words', start: 'top 78%', end: 'bottom 40%', scrub: true } });
+
+  // Horisontalt galleri som pinnes
+  var sec = document.querySelector('.looks'), lt = document.querySelector('.looks-track');
+  sec.classList.add('pinning');
+  var dist = function () { return Math.max(0, lt.scrollWidth - innerWidth); };
+  var horiz = gsap.to(lt, { x: function () { return -dist(); }, ease: 'none',
+    scrollTrigger: { trigger: sec, start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true } });
+  document.querySelectorAll('.look img').forEach(function (im) {
+    gsap.fromTo(im, { xPercent: -6 }, { xPercent: 6, ease: 'none',
+      scrollTrigger: { trigger: im.closest('.look'), containerAnimation: horiz, start: 'left right', end: 'right left', scrub: true } });
+  });
+
+  // Parallax i salongbildet
+  gsap.fromTo('.salon .ph img', { yPercent: -10 }, { yPercent: 0, ease: 'none',
+    scrollTrigger: { trigger: '.salon .ph', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  // Tellere
+  document.querySelectorAll('[data-count]').forEach(function (b) {
+    var to = parseFloat(b.dataset.count), dec = +b.dataset.dec || 0, o = { v: 0 };
+    ScrollTrigger.create({ trigger: b, start: 'top 85%', once: true, onEnter: function () {
+      gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', onUpdate: function () { b.textContent = o.v.toFixed(dec).replace('.', ','); } });
+    } });
+  });
+
+  // Ting som bare gir mening med mus
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  root.classList.add('has-cursor');
+  var dot = document.querySelector('.cursor'), ring = document.querySelector('.cursor-ring'), label = ring.querySelector('span');
+  var dx = gsap.quickTo(dot, 'x', { duration: .1 }), dy = gsap.quickTo(dot, 'y', { duration: .1 });
+  var rx = gsap.quickTo(ring, 'x', { duration: .45, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: .45, ease: 'power3' });
+  addEventListener('mousemove', function (e) { dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
+  document.querySelectorAll('[data-cursor]').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { label.textContent = el.dataset.cursor; ring.classList.add('big'); });
+    el.addEventListener('mouseleave', function () { ring.classList.remove('big'); });
+  });
+
+  // Bilde som følger musa over pristabellen
+  var prev = document.querySelector('.svc-preview'), pim = prev.querySelector('img');
+  var px = gsap.quickTo(prev, 'x', { duration: .6, ease: 'power3' }), py = gsap.quickTo(prev, 'y', { duration: .6, ease: 'power3' });
+  document.querySelectorAll('.svc li').forEach(function (li) {
+    li.addEventListener('mouseenter', function () { pim.src = li.dataset.img; prev.classList.add('on'); });
+    li.addEventListener('mouseleave', function () { prev.classList.remove('on'); });
+    li.addEventListener('mousemove', function (e) { px(e.clientX); py(e.clientY); });
+  });
+
+  // Magnetiske knapper
+  document.querySelectorAll('.btn').forEach(function (b) {
+    var bx = gsap.quickTo(b, 'x', { duration: .5, ease: 'elastic.out(1,.4)' }), by = gsap.quickTo(b, 'y', { duration: .5, ease: 'elastic.out(1,.4)' });
+    b.addEventListener('mousemove', function (e) { var r = b.getBoundingClientRect(); bx((e.clientX - r.left - r.width / 2) * .3); by((e.clientY - r.top - r.height / 2) * .4); });
+    b.addEventListener('mouseleave', function () { bx(0); by(0); });
+    b.addEventListener('mouseenter', function () { ring.style.opacity = 0; });
+    b.addEventListener('mouseout', function () { ring.style.opacity = ''; });
+  });
+})();
+</script>
+
+<!-- WebGL: hero-bildet bølger der musa er (three.js). Hvis bildet ikke kan brukes som tekstur, blir vanlig <img> stående. -->
+<script type="module">
+import * as THREE from './assets/vendor/three.module.min.js';
+const box = document.querySelector('.hero-media');
+const img = box.querySelector('img'), canvas = box.querySelector('canvas');
+if (!document.documentElement.classList.contains('still')) {
+  const tex = await new THREE.TextureLoader().setCrossOrigin('anonymous').loadAsync(img.currentSrc || img.src).catch(() => null);
+  if (tex) start(tex);
+}
+function start(tex) {
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true }); } catch (e) { return; }
+  tex.colorSpace = THREE.SRGBColorSpace;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const u = {
+    uTex: { value: tex }, uTime: { value: 0 }, uMouse: { value: new THREE.Vector2(.5, .5) }, uHover: { value: 0 },
+    uRes: { value: new THREE.Vector2(1, 1) }, uImg: { value: new THREE.Vector2(tex.image.width, tex.image.height) }
+  };
+  const mat = new THREE.ShaderMaterial({ uniforms: u,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position, 1.); }',
+    fragmentShader: `
+      uniform sampler2D uTex; uniform float uTime, uHover; uniform vec2 uMouse, uRes, uImg; varying vec2 vUv;
+      vec2 cover(vec2 uv){ float rs = uRes.x / uRes.y, ri = uImg.x / uImg.y;
+        vec2 s = rs < ri ? vec2(rs / ri, 1.) : vec2(1., ri / rs); return (uv - .5) * s + .5; }
+      void main(){
+        vec2 uv = vUv;
+        vec2 d = uv - uMouse; d.x *= uRes.x / uRes.y; float dist = length(d);
+        float ripple = sin(dist * 38. - uTime * 5.) * exp(-dist * 5.) * .018 * uHover;
+        uv += normalize(d + 1e-5) * ripple;
+        uv.y += sin(uv.x * 6. + uTime * .6) * .002;
+        vec2 c = cover(uv); float split = .006 * uHover * exp(-dist * 4.);
+        gl_FragColor = vec4(texture2D(uTex, c + vec2(split, 0.)).r, texture2D(uTex, c).g, texture2D(uTex, c - vec2(split, 0.)).b, 1.);
+        #include <colorspace_fragment>
+      }`
+  });
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+  const resize = () => { const r = box.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); u.uRes.value.set(r.width, r.height); };
+  new ResizeObserver(resize).observe(box); resize();
+  let target = new THREE.Vector2(.5, .5), hov = 0, vis = true;
+  box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); target.set((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height); hov = 1; });
+  box.addEventListener('pointerleave', () => { hov = 0; });
+  new IntersectionObserver(en => { vis = en[0].isIntersecting; }).observe(box);
+  box.classList.add('gl');
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    if (!vis) return;
+    u.uTime.value = clock.getElapsedTime();
+    u.uMouse.value.lerp(target, .08);
+    u.uHover.value += (hov - u.uHover.value) * .06;
+    renderer.render(scene, cam);
+  });
+}
+</script>
+</body>
+</html>
