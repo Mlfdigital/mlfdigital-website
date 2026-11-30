@@ -6,6 +6,7 @@
 <title>Fjellheim Tømrer – tømrer på Rjukan (demo)</title>
 <meta name="description" content="Tømrer på Rjukan og i Tinn: rehabilitering, tilbygg, hytter, terrasser, vinduer og dører. Fastpris og ærlige råd.">
 <meta name="robots" content="noindex">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -160,9 +161,13 @@ footer a{color:#e8c28a}
   footer{padding-bottom:90px}
 }
 
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* Inntoning ved scroll. Skjules bare når JS kjører (klassen .js settes i <head>), så siden er lesbar uten JS.
+   Varianter: data-reveal="fade" | "scale". --i gir trinnvis forsinkelse mellom søsken (settes automatisk). */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .64s cubic-bezier(.2,.8,.2,1),transform .76s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 70ms)}
+.js .rv[data-reveal=fade]{transform:none}
+.js .rv[data-reveal=scale]{transform:translateY(12px) scale(.98)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -249,11 +254,11 @@ footer a{color:#e8c28a}
       <p>Her kommer bilder fra ekte jobber. Gode bilder av eget arbeid er det som selger best.</p>
     </div>
     <div class="pgrid">
-      <div class="proj rv"><svg class="bgsvg" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="380" fill="#3b5246"/><path d="M0 260 150 120l120 90 140-130 190 170v80H0z" fill="#2a3c33"/><path d="M180 300V200l90-70 90 70v100z" fill="#b5763a"/><path d="M165 210 270 125l105 85" fill="none" stroke="#f3ede2" stroke-width="10"/><rect x="215" y="225" width="30" height="30" fill="#f6dc94"/><rect x="295" y="225" width="30" height="30" fill="#f6dc94"/><rect x="0" y="300" width="600" height="80" fill="#e9eef0"/></svg><div class="cap"><h3>Ny hytte, Gaustablikk</h3><small>Nybygg · 92 m² · 2025</small></div></div>
-      <div class="proj rv"><svg class="bgsvg" viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="380" fill="#c9b79c"/><rect x="40" y="70" width="220" height="310" fill="#8c3b2e"/><g fill="#f3ede2"><rect x="70" y="110" width="50" height="60"/><rect x="180" y="110" width="50" height="60"/><rect x="70" y="220" width="50" height="60"/><rect x="180" y="220" width="50" height="60"/></g><path d="M25 80 150 20l125 60" fill="#3a3a3a"/></svg><div class="cap"><h3>Arbeiderbolig, Rjukan</h3><small>Rehabilitering · ny kledning og vinduer</small></div></div>
-      <div class="proj rv"><svg class="bgsvg" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="280" fill="#8fb0b8"/><rect y="170" width="300" height="110" fill="#5d7a54"/><g fill="#c88a4c"><rect x="20" y="150" width="260" height="14"/><rect x="40" y="164" width="10" height="50"/><rect x="250" y="164" width="10" height="50"/></g><g stroke="#8a5426" stroke-width="2"><line x1="60" y1="150" x2="60" y2="164"/><line x1="100" y1="150" x2="100" y2="164"/><line x1="140" y1="150" x2="140" y2="164"/><line x1="180" y1="150" x2="180" y2="164"/><line x1="220" y1="150" x2="220" y2="164"/></g></svg><div class="cap"><h3>Terrasse, Atrå</h3><small>45 m² · royalimpregnert</small></div></div>
-      <div class="proj rv"><svg class="bgsvg" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="280" fill="#e6dccb"/><rect y="200" width="300" height="80" fill="#b5763a"/><rect x="30" y="90" width="150" height="110" fill="#fff" stroke="#cfc3ae"/><rect x="200" y="60" width="70" height="140" fill="#2f3b36"/><rect x="30" y="60" width="150" height="20" fill="#2f3b36"/></svg><div class="cap"><h3>Kjøkken, Miland</h3><small>Montering og listverk</small></div></div>
-      <div class="proj rv"><svg class="bgsvg" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="280" fill="#46584f"/><path d="M40 280V140l110-80 110 80v140z" fill="#d9c7a8"/><path d="M150 280V160h110v120z" fill="#b5763a"/><rect x="185" y="190" width="40" height="40" fill="#f6dc94"/></svg><div class="cap"><h3>Tilbygg, Dale</h3><small>22 m² stue med byggesøknad</small></div></div>
+      <div class="proj rv" data-reveal="scale"><svg class="bgsvg" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="380" fill="#3b5246"/><path d="M0 260 150 120l120 90 140-130 190 170v80H0z" fill="#2a3c33"/><path d="M180 300V200l90-70 90 70v100z" fill="#b5763a"/><path d="M165 210 270 125l105 85" fill="none" stroke="#f3ede2" stroke-width="10"/><rect x="215" y="225" width="30" height="30" fill="#f6dc94"/><rect x="295" y="225" width="30" height="30" fill="#f6dc94"/><rect x="0" y="300" width="600" height="80" fill="#e9eef0"/></svg><div class="cap"><h3>Ny hytte, Gaustablikk</h3><small>Nybygg · 92 m² · 2025</small></div></div>
+      <div class="proj rv" data-reveal="scale"><svg class="bgsvg" viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="380" fill="#c9b79c"/><rect x="40" y="70" width="220" height="310" fill="#8c3b2e"/><g fill="#f3ede2"><rect x="70" y="110" width="50" height="60"/><rect x="180" y="110" width="50" height="60"/><rect x="70" y="220" width="50" height="60"/><rect x="180" y="220" width="50" height="60"/></g><path d="M25 80 150 20l125 60" fill="#3a3a3a"/></svg><div class="cap"><h3>Arbeiderbolig, Rjukan</h3><small>Rehabilitering · ny kledning og vinduer</small></div></div>
+      <div class="proj rv" data-reveal="scale"><svg class="bgsvg" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="280" fill="#8fb0b8"/><rect y="170" width="300" height="110" fill="#5d7a54"/><g fill="#c88a4c"><rect x="20" y="150" width="260" height="14"/><rect x="40" y="164" width="10" height="50"/><rect x="250" y="164" width="10" height="50"/></g><g stroke="#8a5426" stroke-width="2"><line x1="60" y1="150" x2="60" y2="164"/><line x1="100" y1="150" x2="100" y2="164"/><line x1="140" y1="150" x2="140" y2="164"/><line x1="180" y1="150" x2="180" y2="164"/><line x1="220" y1="150" x2="220" y2="164"/></g></svg><div class="cap"><h3>Terrasse, Atrå</h3><small>45 m² · royalimpregnert</small></div></div>
+      <div class="proj rv" data-reveal="scale"><svg class="bgsvg" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="280" fill="#e6dccb"/><rect y="200" width="300" height="80" fill="#b5763a"/><rect x="30" y="90" width="150" height="110" fill="#fff" stroke="#cfc3ae"/><rect x="200" y="60" width="70" height="140" fill="#2f3b36"/><rect x="30" y="60" width="150" height="20" fill="#2f3b36"/></svg><div class="cap"><h3>Kjøkken, Miland</h3><small>Montering og listverk</small></div></div>
+      <div class="proj rv" data-reveal="scale"><svg class="bgsvg" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="280" fill="#46584f"/><path d="M40 280V140l110-80 110 80v140z" fill="#d9c7a8"/><path d="M150 280V160h110v120z" fill="#b5763a"/><rect x="185" y="190" width="40" height="40" fill="#f6dc94"/></svg><div class="cap"><h3>Tilbygg, Dale</h3><small>22 m² stue med byggesøknad</small></div></div>
     </div>
     <p class="note">Illustrasjoner – byttes ut med bilder fra egne prosjekter.</p>
   </div>
@@ -261,7 +266,7 @@ footer a{color:#e8c28a}
 
 <section class="about" id="om">
   <div class="wrap">
-    <div class="portrait rv" aria-hidden="true">
+    <div class="portrait rv" data-reveal="scale" aria-hidden="true">
       <svg viewBox="0 0 400 500" style="width:100%;height:100%"><rect width="400" height="500" fill="#263830"/><path d="M0 380 120 260l90 70 100-110 90 90v190H0z" fill="#1d2a24"/><circle cx="200" cy="190" r="62" fill="#d9b28a"/><path d="M138 170a62 62 0 0 1 124 0z" fill="#8a5426"/><path d="M90 500c0-110 50-170 110-170s110 60 110 170z" fill="#b5763a"/><path d="M160 340h80v40h-80z" fill="#8a5426"/><text x="200" y="470" text-anchor="middle" fill="#f3ede2" font-family="Inter,sans-serif" font-size="14" opacity=".7">Bilde av tømreren her</text></svg>
     </div>
     <div class="rv">
@@ -311,11 +316,11 @@ footer a{color:#e8c28a}
 <section class="faq" id="faq">
   <div class="wrap">
     <div class="rv" style="margin-bottom:28px"><div class="eyebrow">Spørsmål</div><h2 style="margin-top:.3em">Ofte stilte spørsmål</h2></div>
-    <details class="rv"><summary>Koster befaringen noe?</summary><p>Nei. Befaring og tilbud er gratis og uforpliktende i Tinn kommune.</p></details>
-    <details class="rv"><summary>Tar dere små jobber også?</summary><p>Ja. Bytte av en dør, reparere en trapp eller sette opp et gjerde – ring oss, så finner vi en tid.</p></details>
-    <details class="rv"><summary>Hjelper dere med byggesøknad?</summary><p>Ja, vi kan ta ansvar for søknaden og dialogen med Tinn kommune for tilbygg, påbygg og hytter.</p></details>
-    <details class="rv"><summary>Jobber dere om vinteren?</summary><p>Ja. Innvendige jobber passer godt om vinteren, og vi bygger ute så lenge forholdene tillater det.</p></details>
-    <details class="rv"><summary>Kan jeg få fastpris?</summary><p>På de fleste jobber, ja. Der det er usikkerhet – for eksempel ved råte i eldre hus – avtaler vi tydelig hvordan tillegg håndteres før vi starter.</p></details>
+    <details class="rv" data-reveal="fade"><summary>Koster befaringen noe?</summary><p>Nei. Befaring og tilbud er gratis og uforpliktende i Tinn kommune.</p></details>
+    <details class="rv" data-reveal="fade"><summary>Tar dere små jobber også?</summary><p>Ja. Bytte av en dør, reparere en trapp eller sette opp et gjerde – ring oss, så finner vi en tid.</p></details>
+    <details class="rv" data-reveal="fade"><summary>Hjelper dere med byggesøknad?</summary><p>Ja, vi kan ta ansvar for søknaden og dialogen med Tinn kommune for tilbygg, påbygg og hytter.</p></details>
+    <details class="rv" data-reveal="fade"><summary>Jobber dere om vinteren?</summary><p>Ja. Innvendige jobber passer godt om vinteren, og vi bygger ute så lenge forholdene tillater det.</p></details>
+    <details class="rv" data-reveal="fade"><summary>Kan jeg få fastpris?</summary><p>På de fleste jobber, ja. Der det er usikkerhet – for eksempel ved råte i eldre hus – avtaler vi tydelig hvordan tillegg håndteres før vi starter.</p></details>
   </div>
 </section>
 
@@ -331,7 +336,7 @@ footer a{color:#e8c28a}
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><small>Område</small>Rjukan, Tinn og omegn</div></li>
       </ul>
     </div>
-    <form class="rv" id="skjema" novalidate>
+    <form class="rv" data-reveal="scale" id="skjema" novalidate>
       <label>Navn<input name="navn" required autocomplete="name"></label>
       <label>Telefon<input name="tlf" type="tel" required autocomplete="tel"></label>
       <label class="full">Hva gjelder det?
@@ -371,8 +376,13 @@ footer a{color:#e8c28a}
   document.getElementById('yr').textContent=new Date().getFullYear();
 
   var els=document.querySelectorAll('.rv');
+  els.forEach(function(e){ // trinnvis forsinkelse blant søsken, maks 6 trinn
+    if(e.style.getPropertyValue('--i'))return;
+    var n=0,x=e;while((x=x.previousElementSibling))if(x.classList.contains('rv'))n++;
+    e.style.setProperty('--i',Math.min(n,6));
+  });
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
     els.forEach(function(e){io.observe(e)});
   }else els.forEach(function(e){e.classList.add('in')});
 
