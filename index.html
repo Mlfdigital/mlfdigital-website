@@ -515,7 +515,7 @@ footer{background:#030303;border-radius:40px 40px 0 0;padding:110px 0 40px;posit
     <label>Litt om bedriften<textarea rows="3" id="fom" placeholder="Hva gjør dere, og hva ønsker du deg?"></textarea></label>
     <button class="knapp" style="width:100%;justify-content:space-between" id="send">Send <span class="sirkel">→</span></button>
   </form>
-  <div class="m-takk"><img data-logo alt=""><h3>Takk! Jeg tar kontakt.</h3><p style="color:var(--mute)" id="takktxt">Meldingen er sendt rett til meg. Haster det, kan du også ringe <b style="color:var(--ink)">466 30 507</b> eller send e-post til <b style="color:var(--ink)">matssolvoldlarsen@gmail.com</b>.</p><button class="knapp lys" style="margin-top:22px" id="mok">Lukk</button></div>
+  <div class="m-takk"><img data-logo alt=""><h3 id="takktit">Takk! Henvendelsen er mottatt</h3><p style="color:var(--mute)" id="takktxt">Jeg får beskjed og tar kontakt så snart jeg kan. Haster det, kan du også ringe <b style="color:var(--ink)">466 30 507</b>.</p><button class="knapp lys" style="margin-top:22px" id="mok">Lukk</button></div>
 </div></div>
 
 <script>
@@ -727,7 +727,8 @@ $('#skjema').onsubmit=async e=>{e.preventDefault();const d={navn:$('#fnavn').val
  const knapp=$('#send');knapp.firstChild.textContent='Sender… ';let ok=false;
  try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);const svar=await fetch('https://jarvis.mlfdigital.no/m/kontakt',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d),signal:ctl.signal});ok=svar.ok}catch(_){ok=false}
  knapp.firstChild.textContent='Send ';
- if(!ok){$('#takktxt').innerHTML='E-posten din åpnes med meldingen ferdig utfylt – trykk send. Du kan også ringe <b style="color:var(--ink)">466 30 507</b> eller sende e-post til <b style="color:var(--ink)">matssolvoldlarsen@gmail.com</b>.';
+ if(ok){$('#takktit').textContent='Takk! Henvendelsen er mottatt';$('#takktxt').innerHTML='Jeg får beskjed og tar kontakt så snart jeg kan. Haster det, kan du også ringe <b style="color:var(--ink)">466 30 507</b>.'}
+ if(!ok){$('#takktit').textContent='Ikke sendt ennå – trykk Send';$('#takktxt').innerHTML='Skjemaet fikk ikke levert meldingen. E-postappen din åpnes med meldingen ferdig utfylt, men <b style="color:var(--ink)">du må selv trykke Send</b> der. Du kan også ringe <b style="color:var(--ink)">466 30 507</b>.';
   const tekst=`Navn: ${d.navn}\nKontakt: ${d.kontakt}\nTrenger: ${d.hva}\n\n${d.om}`;try{location.href='mailto:matssolvoldlarsen@gmail.com?subject='+encodeURIComponent('Forespørsel fra nettsiden – '+d.navn)+'&body='+encodeURIComponent(tekst)}catch(_){}}
  $('#mpanel').classList.add('sendt')};
 
