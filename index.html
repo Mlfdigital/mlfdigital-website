@@ -339,7 +339,7 @@ footer{background:#030303;border-radius:40px 40px 0 0;padding:110px 0 40px;posit
 @keyframes ringp{70%{box-shadow:0 0 0 10px rgba(10,122,62,0)}}
 @media (max-width:980px){.lag,.kalk,.om{grid-template-columns:1fr;gap:34px}.lag{padding:30px 22px}.sum{position:static}.ring{display:inline-flex}.demo{bottom:80px}.faq summary{font-size:1.2rem}.faq details p{padding-right:4px}.kv .kp{font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.linje>span,.inn,.rv{transform:none!important;opacity:1!important}}
-.hopp{position:fixed;left:16px;top:-80px;z-index:100000;background:#f5efe3;color:#070707;padding:10px 18px;border-radius:12px;font:600 .95rem var(--sans);text-decoration:none;transition:top .2s}.hopp:focus{top:16px}:focus-visible{outline:2px solid #f6dc94;outline-offset:3px}main:focus{outline:none}</style>
+.hopp{position:fixed;left:16px;top:-80px;z-index:100000;background:#f5efe3;color:#070707;padding:10px 18px;border-radius:12px;font:600 .95rem var(--sans);text-decoration:none;transition:top .2s}.hopp:focus{top:16px}:focus-visible{outline:2px solid #f6dc94;outline-offset:3px}main:focus{outline:none}.fjell-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%;opacity:0;transition:opacity 1.4s ease}.fjell-bg.med-video .fjell-video{opacity:.9}.fjell-bg.med-video .fjell-foto,.fjell-bg.med-video .nordlys{opacity:0!important;transition:opacity 1.4s}@media (prefers-reduced-motion:reduce){.fjell-video{display:none}}#sno{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 2s}#sno.paa{opacity:1}.jul-tekst{color:#f6dc94}@media (prefers-reduced-motion:reduce){#sno{display:none}}</style>
 </head>
 <body class="ingen-js"><a class="hopp" href="#innhold">Hopp til innhold</a>
 <div id="laster"><img data-logo alt="MLF Digital"><div class="l-bar"><div class="l-spor"><div class="l-fyll" id="lfyll"></div></div><div class="l-rad"><span>Laster inn</span><b id="ltall">000</b></div></div></div>
@@ -358,13 +358,14 @@ footer{background:#030303;border-radius:40px 40px 0 0;padding:110px 0 40px;posit
 <section class="hero" id="topp" style="padding-bottom:90px">
   <div class="fjell-bg" id="fjellbg" aria-hidden="true">
     <div class="fjell-foto"></div>
+    <video class="fjell-video" id="fjellvideo" muted loop playsinline preload="none" poster="/media/hero-poster.jpg" data-src="/media/hero.mp4" aria-hidden="true" tabindex="-1"></video>
     <div class="nordlys"><i></i><i></i><i></i></div>
     <div class="taake t1"></div><div class="taake t2"></div>
   </div>
-  <canvas id="stoev"></canvas><div class="glod"></div>
+  <canvas id="stoev"></canvas><canvas id="sno" aria-hidden="true"></canvas><div class="glod"></div>
   <div class="wrap hero-grid">
     <div>
-      <a class="kampchip inn" href="#pris"><b>Kampanje</b> Nettside eller nettbutikk for 3 500 kr ut året →</a><br><div class="eyebrow inn">Webbyrå i Rjukan</div>
+      <a class="kampchip inn" href="#pris"><b>Kampanje</b> Nettside eller nettbutikk for 3 500 kr ut året →</a><br><div class="eyebrow inn">Webbyrå i Rjukan<span class="jul-tekst" hidden> · God jul ✦</span></div>
       <h1><span class="linje"><span>Nettsider</span></span><span class="linje"><span style="transition-delay:.1s">folk <em class="gull-txt">ikke</em></span></span><span class="linje"><span style="transition-delay:.2s"><em class="gull-txt">glemmer.</em></span></span></h1>
       <p class="lead inn" style="transition-delay:.4s">Jeg holder til på Rjukan og lager nettsider og nettbutikker for bedrifter i hele Norge.</p>
       <div class="cta inn" style="transition-delay:.55s"><a class="knapp aapne" href="#kontakt">Få en gratis demo <span class="sirkel">→</span></a><a class="knapp lys" href="#arbeid">Se eksempler live</a></div>
@@ -736,6 +737,11 @@ const mus=$('#mus');let mx=0,my=0,kx=0,ky=0;addEventListener('mousemove',e=>{mx=
 (function mf(){kx+=(mx-kx)*.18;ky+=(my-ky)*.18;mus.style.left=kx+'px';mus.style.top=ky+'px';requestAnimationFrame(mf)})();
 document.addEventListener('mouseover',e=>mus.classList.toggle('stor',!!e.target.closest('a,button,.prosj,.tj-rad,.flate')));
 ordLys();stegFyll();
+(function(){var v=document.getElementById('fjellvideo');if(!v)return;var c=navigator.connection;if(matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData))return;v.addEventListener('playing',function(){v.parentNode.classList.add('med-video')},{once:true});var d=new Date(),jul=d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6);if(jul){v.poster='/media/hero-jul-poster.jpg'}v.src=jul?'/media/hero-jul.mp4':v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})})();
+(function(){var d=new Date(),mnd=d.getMonth(),dag=d.getDate();if(!((mnd===11)||(mnd===0&&dag<=6)))return;var t=document.querySelector('.jul-tekst');if(t)t.hidden=false;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.getElementById('sno');if(!c)return;var x=c.getContext('2d'),W,H,F=[],dpr=Math.min(2,devicePixelRatio||1),synlig=true,raf;
+function lag(){W=c.width=c.offsetWidth*dpr;H=c.height=c.offsetHeight*dpr;var n=innerWidth<700?70:150;F=[];for(var i=0;i<n;i++){var z=Math.random();F.push({x:Math.random()*W,y:Math.random()*H,z:z,r:(0.6+z*2.6)*dpr,v:(0.25+z*0.9)*dpr,s:Math.random()*6.28,a:0.35+z*0.55})}}
+function tegn(){x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v;f.s+=0.01+f.z*0.01;f.x+=Math.sin(f.s)*0.35*dpr;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;x.beginPath();x.fillStyle='rgba(255,250,240,'+f.a+')';x.arc(f.x,f.y,f.r,0,6.283);x.fill();if(f.z>0.8){x.beginPath();x.fillStyle='rgba(246,220,148,'+(f.a*0.18)+')';x.arc(f.x,f.y,f.r*3,0,6.283);x.fill()}}if(synlig)raf=requestAnimationFrame(tegn)}
+lag();addEventListener('resize',lag);c.classList.add('paa');new IntersectionObserver(function(e){synlig=e[0].isIntersecting;if(synlig){cancelAnimationFrame(raf);raf=requestAnimationFrame(tegn)}}).observe(c);raf=requestAnimationFrame(tegn)})();
 </script>
 <script src="/sekretaer.js" defer data-api="https://ai.mlfdigital.no" data-bedrift="mlf" data-navn="MLF Digital" data-tlf="466 30 507" data-epost="matssolvoldlarsen@gmail.com" data-lead="https://jarvis.mlfdigital.no/m/kontakt" data-farge="#d4a54a" data-bunn-mobil="84" data-forslag="Hva koster en nettside?|Hvordan jobber du?|Jeg vil ha en gratis demo"></script>
 </body>
