@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070707">
+<title>BuildFlow – tilbud og faktura | MLF Digital</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/fraunces.woff) format('woff')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:300 500;font-display:swap;src:url(/fonts/fraunces-italic.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/inter.woff) format('woff')}
+</style>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="bf-app.css">
+</head>
+<body class="bfapp">
+<div class="topline"><span class="dot gold"></span> BUILDFLOW <span class="topdivider">/</span> PRIVAT DEMO <span class="topright">Alt lagres bare i denne nettleseren. Ingenting sendes.</span></div>
+<header class="nav bfnav">
+  <a href="/buildflow/" class="brand" aria-label="Til BuildFlow-siden"><span class="mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M27 6 13 27h10l-3 15 15-22H25l2-14Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span><span>BuildFlow<span class="brand-sub">AV MLF DIGITAL</span></span></a>
+  <nav class="bftabs" aria-label="BuildFlow">
+    <a href="#tilbud" data-tab="tilbud">Tilbud</a>
+    <a href="#rediger" data-tab="rediger" id="tabEdit">Rediger</a>
+    <a href="#maler" data-tab="maler">Maler</a>
+    <a href="#innstillinger" data-tab="innstillinger">Innstillinger</a>
+  </nav>
+  <button type="button" class="btn primary pil bf-newbtn" data-a="new">Nytt tilbud</button>
+</header>
+<nav class="bnav" aria-label="BuildFlow">
+  <a href="#tilbud" data-tab="tilbud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z M14 4v5h5 M8 13h8 M8 17h6"/></svg><span>Tilbud</span></a>
+  <a href="#rediger" data-tab="rediger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13 7l4 4"/></svg><span>Rediger</span></a>
+  <button type="button" class="bnav-new" data-a="new" aria-label="Nytt tilbud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <a href="#maler" data-tab="maler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"/></svg><span>Maler</span></a>
+  <a href="#innstillinger" data-tab="innstillinger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Innstillinger</span></a>
+</nav>
+<main class="wrap bfmain" id="view" tabindex="-1"><p class="muted" style="padding:60px 0">Laster BuildFlow …</p></main>
+<footer><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">MLF</span><span>MLF<span class="brand-sub">DIGITAL</span></span></a><p>BuildFlow – tilbudsverktøy for håndverkere.<br><small>Tilbud, kunder og logo lagres bare i nettleseren du bruker. Ta sikkerhetskopi under Innstillinger.</small></p><a class="textlink" href="/buildflow/">← Om BuildFlow</a></div></footer>
+<dialog id="bfDlg" aria-labelledby="bfDlgTitle"><div class="modal-inner"><button type="button" class="close" data-a="dlg-close" aria-label="Lukk">×</button><div id="bfDlgBody"></div></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="buildflow.js"></script>
+</body>
+</html>

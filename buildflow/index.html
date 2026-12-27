@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BuildFlow – tilbud og faktura for håndverkere | MLF Digital</title>
+<meta name="description" content="BuildFlow er et enkelt tilbuds- og fakturaverktøy for håndverkere. Lag tilbud med din logo på minutter, rett fra mobilen. 30 dager gratis, deretter 149 kr/mnd uten binding.">
+<link rel="canonical" href="https://mlfdigital.no/buildflow/">
+<meta name="theme-color" content="#070707">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MLF Digital">
+<meta property="og:url" content="https://mlfdigital.no/buildflow/">
+<meta property="og:title" content="BuildFlow – tilbud på minutter, ikke timer">
+<meta property="og:description" content="Tilbud og faktura for håndverkere. Velg en mal, juster linjene, send PDF-en. 30 dager gratis, deretter 149 kr/mnd uten binding.">
+<meta property="og:image" content="https://mlfdigital.no/buildflow/del-bilde.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="nb_NO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23070707'/%3E%3Cpath d='M27 6 13 27h10l-3 15 15-22H25l2-14Z' fill='none' stroke='%23e0b25a' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BuildFlow","applicationCategory":"BusinessApplication","operatingSystem":"Nettleser (mobil og PC)","description":"Tilbuds- og fakturaverktøy for håndverkere: maler, skjult påslag, PDF med logo, faktura til privatkunder og oversikt over hva som er til gode og betalt.","url":"https://mlfdigital.no/buildflow/","offers":{"@type":"Offer","price":"149","priceCurrency":"NOK","description":"30 dager gratis, deretter 149 kr per måned. Ingen binding."},"provider":{"@type":"Organization","name":"MLF Digital","url":"https://mlfdigital.no/","telephone":"+47 466 30 507"}}
+</script>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/fraunces.woff) format('woff')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:300 500;font-display:swap;src:url(/fonts/fraunces-italic.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/inter.woff) format('woff')}
+:root{--bg:#070707;--bg2:#0e0d0b;--ink:#f5efe3;--mute:#9b948a;--line:rgba(245,239,227,.1);--g1:#f6dc94;--g2:#d4a54a;--g3:#8a6224;
+--gold:linear-gradient(100deg,#d4a54a 15%,#fff3cf 35%,#f6dc94 50%,#d4a54a 70%,#8a6224 90%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.eb{font:600 11.5px/1 Inter,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--g2)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.02em;line-height:1.05}
+h1 em,h2 em{font-style:italic;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.pil{display:inline-flex;align-items:center;gap:14px;padding:9px 9px 9px 24px;border-radius:99px;font:600 15px/1 Inter,sans-serif;background:linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3));color:#120c02;box-shadow:0 10px 30px -12px rgba(212,165,74,.6);transition:transform .3s,box-shadow .3s}
+.pil::after{content:"→";display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#120c02;color:var(--g1);font-size:15px}
+.pil:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(212,165,74,.75)}
+.pil.ghost{background:transparent;color:var(--ink);border:1px solid rgba(245,239,227,.22);box-shadow:none}
+.pil.ghost::after{background:rgba(245,239,227,.08);color:var(--ink)}
+/* topp */
+.top{position:sticky;top:0;z-index:20;background:rgba(7,7,7,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.brand .mk{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid rgba(212,165,74,.5);background:linear-gradient(135deg,#1d160b,#0b0a08)}
+.brand .mk svg{width:20px;height:20px;color:var(--g1)}
+.brand small{display:block;font:600 9.5px/1 Inter;letter-spacing:.22em;color:var(--mute);margin-top:3px}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:.88rem;color:#cfc7b9}
+.top nav a.l:hover{color:var(--ink)}
+.top .pil{padding:7px 7px 7px 18px;font-size:14px}.top .pil::after{width:28px;height:28px}
+/* hero */
+.hero{position:relative;padding:72px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:-10%;width:1100px;height:1100px;transform:translateX(-30%);background:radial-gradient(circle,rgba(212,165,74,.18),rgba(212,165,74,.04) 40%,transparent 66%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(46px,6.2vw,86px);margin:18px 0 22px}
+.lead{font-size:clamp(17px,1.5vw,19px);color:#d3cbbd;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.fine{margin-top:16px;font-size:13.5px;color:var(--mute)}
+.fine b{color:var(--ink);font-weight:600}
+.vid{justify-self:center;position:relative;width:min(380px,100%)}
+.vid video{display:block;width:100%;aspect-ratio:9/16;border-radius:30px;background:#000;border:1px solid rgba(212,165,74,.35);box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 60px rgba(212,165,74,.12)}
+.vid p{text-align:center;font-size:12.5px;color:var(--mute);margin-top:10px}
+/* seksjoner */
+section.s{padding:90px 0;border-top:1px solid var(--line)}
+.s h2{font-size:clamp(36px,4.4vw,58px);margin:14px 0 14px}
+.s .intro{color:#cfc7b9;max-width:620px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
+.kort{border:1px solid var(--line);border-radius:22px;padding:30px;background:linear-gradient(160deg,#121110,#0a0908)}
+.kort h3{font-size:28px;margin-bottom:18px}
+.kort ol{list-style:none;display:grid;gap:10px}
+.kort li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;background:rgba(245,239,227,.03);border:1px solid var(--line);font-size:15px}
+.kort li i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font:800 12px Inter;font-style:normal}
+.gammel h3{color:#a59d90}.gammel li{color:#b9b1a4}.gammel li i{background:#3a362f;color:#d6cdbf}
+.gammel li:nth-child(odd){transform:rotate(-.6deg)}.gammel li:nth-child(even){transform:rotate(.5deg) translateX(4px)}
+.ny{border-color:rgba(212,165,74,.45);box-shadow:0 0 50px -20px rgba(212,165,74,.35)}
+.ny li{font-weight:600;font-size:16px;padding:16px 14px}.ny li i{background:linear-gradient(135deg,var(--g1),var(--g2));color:#1a1206}
+.ny .res{margin-top:18px;color:#d3cbbd;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.f{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--bg2)}
+.f b{display:block;font-size:16px;margin:14px 0 6px}
+.f p{font-size:14px;color:var(--mute);line-height:1.5}
+.f .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(212,165,74,.1);border:1px solid rgba(212,165,74,.35);color:var(--g1)}
+.f .ic svg{width:20px;height:20px}
+.hvorfor{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.hv{border:1px solid rgba(212,165,74,.35);border-radius:22px;padding:30px;background:linear-gradient(160deg,#16120b,#0a0908)}
+.hv h3{font-size:26px;margin:16px 0 8px}.hv p{color:#cfc7b9;font-size:15px}
+.hv .nr{font:600 11.5px Inter;letter-spacing:.26em;color:var(--g2)}
+/* pris */
+.pris{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-top:40px}
+.pkort{border:1px solid rgba(212,165,74,.5);border-radius:26px;padding:38px;background:radial-gradient(120% 100% at 0 0,rgba(212,165,74,.14),transparent 60%),#0c0b09}
+.pkort .stor{font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(44px,5vw,64px);line-height:1;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pkort .pr{font-size:20px;margin-top:14px}.pkort .pr b{font-size:28px}
+.pkort ul{list-style:none;margin:22px 0 28px;display:grid;gap:9px;color:#d3cbbd;font-size:15px}
+.pkort li::before{content:"✓";color:var(--g2);font-weight:800;margin-right:10px}
+.steg{list-style:none;display:grid;gap:14px;counter-reset:s}
+.steg li{counter-increment:s;display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+.steg li::before{content:counter(s);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));color:#1a1206;font-weight:800;font-size:14px}
+.steg b{display:block}.steg span{color:var(--mute);font-size:14px}
+/* faq */
+.faq{margin-top:36px;display:grid;gap:12px;max-width:860px}
+details{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:0 22px}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--g2);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 20px;color:#cfc7b9;font-size:15px}
+footer{border-top:1px solid var(--line);padding:40px 0 110px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer a:hover{color:var(--ink)}
+.mbar{display:none}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:44px}.hero{padding:44px 0 60px}
+  .grid{grid-template-columns:1fr 1fr}.hvorfor{grid-template-columns:1fr}.pris{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .top nav a.l{display:none}
+  .vs{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+  section.s{padding:64px 0}.kort,.pkort,.hv{padding:24px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:12px 4vw calc(12px + env(safe-area-inset-bottom));background:rgba(7,7,7,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .mbar a{flex:1;justify-content:center;padding:13px 10px;font-size:14.5px}.mbar a::after{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" aria-label="MLF Digital – forsiden"><span class="mk"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M27 6 13 27h10l-3 15 15-22H25l2-14Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span><span>BuildFlow<small>AV MLF DIGITAL</small></span></a>
+  <nav><a class="l" href="#slik">Slik funker det</a><a class="l" href="#pris">Pris</a><a class="l" href="#faq">Spørsmål</a><a class="pil" href="#pris">Prøv gratis</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="rv">
+    <p class="eb">Nytt fra MLF Digital · for håndverkere</p>
+    <h1>Tilbud på minutter. <em>Ikke timer.</em></h1>
+    <p class="lead">BuildFlow er et enkelt tilbuds- og fakturaverktøy. Velg en mal, juster linjene og send en ryddig PDF med din logo – rett fra mobilen. Sier kunden ja, blir tilbudet faktura med ett trykk.</p>
+    <div class="cta">
+      <a class="pil" href="sms:+4746630507?&amp;body=BuildFlow">Send «BuildFlow» på SMS</a>
+      <a class="pil ghost" href="tel:+4746630507">Ring 466 30 507</a>
+    </div>
+    <p class="fine"><b>30 dager gratis</b>, deretter 149 kr/mnd · ingen binding · ingen mva i tillegg</p>
+  </div>
+  <div class="vid rv">
+    <video controls playsinline preload="metadata" poster="plakat.jpg" aria-label="Video: slik funker BuildFlow">
+      <source src="buildflow.mp4" type="video/mp4">
+    </video>
+    <p>Se hele forklaringen – 1 min 23 sek, med lyd</p>
+  </div>
+</div></section>
+
+<section class="s" id="slik"><div class="wrap">
+  <p class="eb rv">Den vanlige måten vs. BuildFlow</p>
+  <h2 class="rv">Fra 7 steg <em>til 3.</em></h2>
+  <p class="intro rv">Kjenner du deg igjen? Slik lager mange tilbud i dag – og det tar fort en kveld du heller kunne brukt på noe annet.</p>
+  <div class="vs">
+    <div class="kort gammel rv"><h3>Den vanlige måten</h3><ol>
+      <li><i>1</i>Finn et gammelt tilbud i Word</li><li><i>2</i>Regn ut materiell i Excel</li><li><i>3</i>Legg på påslag med kalkulatoren</li>
+      <li><i>4</i>Regn ut mva for hånd</li><li><i>5</i>Skriv alt inn på nytt</li><li><i>6</i>Lagre som PDF</li><li><i>7</i>Skriv e-post til kunden</li></ol></div>
+    <div class="kort ny rv"><h3>Med BuildFlow</h3><ol>
+      <li><i>1</i>Velg en mal</li><li><i>2</i>Juster linjene – påslag og mva regnes ut for deg</li><li><i>3</i>Last ned PDF-en med din logo og send den</li></ol>
+      <p class="res">Når kunden sier ja: ett trykk, så er tilbudet en faktura med forfall og kontonummer.</p></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <p class="eb rv">Dette får du</p>
+  <h2 class="rv">Alt du trenger <em>før fakturaen.</em></h2>
+  <div class="grid">
+    <div class="f rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><b>Ferdige maler</b><p>Start fra jobber du gjør ofte, som elbillader, sikringsskap og bad.</p></div>
+    <div class="f rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z"/><path d="m4 4 16 16"/></svg></span><b>Påslaget ditt er skjult</b><p>Påslaget bakes inn i prisen. Kunden ser en ryddig sum.</p></div>
+    <div class="f rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><b>PDF med logo</b><p>Pent A4-tilbud med dine firmaopplysninger, klart til å sende.</p></div>
+    <div class="f rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4 10-10"/></svg></span><b>Faktura med ett trykk</b><p>Til privatkunder, med leveringsdato, forfall og kontonummer.</p></div>
+    <div class="f rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>Full oversikt</b><p>Åpne tilbud, akseptert, til gode og betalt – og treffprosenten din.</p></div>
+    <div class="f rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M7 8h7a3 3 0 0 1 0 6H9"/></svg></span><b>Med eller uten mva</b><p>Ikke mva-registrert ennå? Skru mva av med ett trykk.</p></div>
+    <div class="f rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><b>Mobil og PC</b><p>Funker i nettleseren. Ingenting å installere.</p></div>
+    <div class="f rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Dataene blir hos deg</b><p>Tilbud og kunder lagres i nettleseren din – ikke hos oss.</p></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <p class="eb rv">Hvorfor MLF Digital</p>
+  <h2 class="rv">Ikke bare en app. <em>Du får meg med.</em></h2>
+  <div class="hvorfor">
+    <div class="hv rv"><span class="nr">01</span><h3>Ferdig satt opp for deg</h3><p>Jeg legger inn logoen din, timepris, påslag og maler for jobbene du faktisk gjør. Du starter med en gang.</p></div>
+    <div class="hv rv"><span class="nr">02</span><h3>Lokal hjelp</h3><p>Lurer du på noe, ringer du meg direkte. Ingen kø – bare Mats på Rjukan.</p></div>
+    <div class="hv rv"><span class="nr">03</span><h3>Brukes med regnskapet ditt</h3><p>BuildFlow tar jobben før fakturaen. Regnskapsprogrammet du har i dag beholder du.</p></div>
+  </div>
+</div></section>
+
+<section class="s" id="pris"><div class="wrap">
+  <p class="eb rv">Pris og oppstart</p>
+  <h2 class="rv">Prøv i 30 dager. <em>Gratis.</em></h2>
+  <div class="pris">
+    <div class="pkort rv">
+      <div class="stor">30 dager gratis</div>
+      <p class="pr">Deretter <b>149 kr</b>/mnd</p>
+      <ul><li>Ingen binding – si opp når du vil</li><li>Ingen mva i tillegg – MLF Digital er ikke mva-registrert</li><li>Oppsett med logo, priser og maler er inkludert</li><li>Du betaler med faktura fra MLF Digital</li></ul>
+      <div class="cta"><a class="pil" href="sms:+4746630507?&amp;body=BuildFlow">Send «BuildFlow» på SMS</a><a class="pil ghost" href="tel:+4746630507">Ring 466 30 507</a></div>
+    </div>
+    <ol class="steg rv">
+      <li><div><b>Send SMS eller ring</b><span>Skriv «BuildFlow» til 466 30 507, eller bruk kontaktskjemaet på <a href="/#kontakt" style="text-decoration:underline">forsiden</a>.</span></div></li>
+      <li><div><b>Jeg setter det opp</b><span>Send meg logo, timepris og hva slags jobber du gjør. Jeg legger det inn for deg.</span></div></li>
+      <li><div><b>Du får lenken og starter</b><span>Åpne BuildFlow på mobil eller PC og lag ditt første tilbud. De første 30 dagene er gratis.</span></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="s" id="faq"><div class="wrap">
+  <p class="eb rv">Spørsmål</p>
+  <h2 class="rv">Ærlige <em>svar.</em></h2>
+  <div class="faq">
+    <details class="rv"><summary>Må jeg bytte regnskapsprogram?</summary><p>Nei. BuildFlow tar seg av tilbudet og fakturaen til privatkunder. Regnskapet fører du videre i programmet du bruker i dag.</p></details>
+    <details class="rv"><summary>Kan jeg sende faktura til bedrifter?</summary><p>Fra 1. januar 2027 skal faktura til bedrifter som kan ta imot e-faktura sendes som EHF. Det kan ikke BuildFlow, så til dem bruker du regnskapsprogrammet ditt. PDF-fakturaen i BuildFlow passer for privatkunder.</p></details>
+    <details class="rv"><summary>Hvor lagres tilbudene mine?</summary><p>I nettleseren på enheten du bruker – ikke på en server hos oss. Det betyr også at mobil og PC ikke synkroniseres automatisk ennå. Ta sikkerhetskopi under Innstillinger, så kan du flytte dataene selv.</p></details>
+    <details class="rv"><summary>Hva skjer etter 30 dager?</summary><p>Vil du fortsette, får du faktura fra MLF Digital på 149 kr per måned. Vil du ikke fortsette, sier du bare fra. Det er ingen binding.</p></details>
+    <details class="rv"><summary>Hvorfor ingen mva?</summary><p>MLF Digital er ikke mva-registrert, så det kommer ingen mva i tillegg på prisen.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="/"><span>MLF Digital<small>RJUKAN · TELEMARK</small></span></a>
+  <p><a href="tel:+4746630507">466 30 507</a> · <a href="/">mlfdigital.no</a> · <a href="/#kontakt">Kontakt</a></p>
+</div></footer>
+
+<div class="mbar"><a class="pil" href="sms:+4746630507?&amp;body=BuildFlow">Prøv gratis – SMS</a><a class="pil ghost" href="tel:+4746630507">Ring</a></div>
+
+<script>
+(()=>{const els=document.querySelectorAll('.rv');
+ if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(e=>io.observe(e));})();
+</script>
+</body>
+</html>

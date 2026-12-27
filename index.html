@@ -64,6 +64,7 @@ nav.lenker{display:flex;gap:30px;margin-left:auto;font-size:.88rem;color:#cfc7b9
 nav.lenker a{position:relative}
 nav.lenker a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--g2);transform:scaleX(0);transform-origin:right;transition:transform .4s}
 nav.lenker a:hover::after{transform:scaleX(1);transform-origin:left}
+@media (min-width:981px) and (max-width:1180px){nav.lenker a.bf-lenke{display:none}}
 .klokke{display:flex;gap:8px;align-items:center;font-size:.74rem;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:7px 13px}
 .klokke i{width:7px;height:7px;border-radius:50%;background:#5CF2A6;box-shadow:0 0 10px #5CF2A6;animation:blink 2s infinite}
 @keyframes blink{50%{opacity:.35}}
@@ -357,7 +358,7 @@ footer{background:#030303;border-radius:40px 40px 0 0;padding:110px 0 40px;posit
 
 <header id="hdr"><div class="wrap h-in">
   <a class="merke" href="#topp"><img data-logo alt=""><span>MLF<small>DIGITAL</small></span></a>
-  <nav class="lenker" id="lenker"><a href="#arbeid">Eksempler</a><a href="#lag">Lag din side</a><a href="#kalkulator">Priser</a><a href="#om">Om meg</a><a href="#faq">Spørsmål</a><a href="#kontakt" class="aapne">Kontakt</a></nav>
+  <nav class="lenker" id="lenker"><a href="#arbeid">Eksempler</a><a href="#lag">Lag din side</a><a href="#kalkulator">Priser</a><a href="#om">Om meg</a><a href="#faq">Spørsmål</a><a href="/buildflow/" class="bf-lenke">BuildFlow</a><a href="#kontakt" class="aapne">Kontakt</a></nav>
   <div class="klokke"><i></i>Rjukan <b id="tid">--:--</b></div>
   <a class="knapp aapne" href="#kontakt">Gratis demo <span class="sirkel">→</span></a>
   <button class="meny-knapp" id="menyk" aria-label="Meny">☰</button>
