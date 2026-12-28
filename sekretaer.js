@@ -177,7 +177,7 @@
     if (!C.ingenMva || !t) return t;
     var tt = String(t).replace(/\b(eks|ekskl|inkl)\.\s*(?=(mva|moms|merverdiavgift))/gi, "$1 ");
     var foer = tt;
-    tt = tt.replace(MVA_KLAUSUL, "\u0001");
+    tt = tt.replace(MVA_KLAUSUL, "\u0001").replace(/,?\s*\b(og|men|så)?\s*\u0001\s*(?=[.!?]|$)/gi, "");
     var endret = tt !== foer, ut = [];
     var deler = tt.match(/[^.!?]+[.!?]*\s*/g) || [tt];
     for (var i = 0; i < deler.length; i++) {
