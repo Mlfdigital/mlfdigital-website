@@ -171,13 +171,20 @@
   var MVA_OK = /ingen\s+(mva|moms)|ikke\s+mva-registrert/i;
   var MVA_PAASTAND = /(mva|moms)\s+(kommer\s+)?i\s+tillegg|kommer\s+(det\s+)?(\d+\s*%\s*)?(mva|moms)|(pluss|\+|med)\s*(\d+\s*%\s*)?(mva|moms)|(eks|inkl)(\.|kl\.?|klusiv[et]?|kludert|usiv[et]?)?\s*(mva|moms|merverdiavgift)|\d+\s*%\s*(mva|moms)/i;
   var MVA_REGNING = /\d+\s*%\s*(mva|moms)|(mva|moms)\s*\(?\s*\d+\s*%/i;
+  var MVA_KLAUSUL = /(alle\s+)?(prisene|prisen|priser|det)\s+er\s+(oppgitt\s+)?(eks(\.|kl\.?|klusiv[et]?|kludert)?|inkl(\.|usiv[et]?)?)\s*(mva|moms|merverdiavgift)\s*,?\s*(men\s+|og\s+|så\s+)?/gi;
   var MVA_BIT = /\s*\(?\s*(eks(\.|kl\.?|klusiv[et]?|kludert)?|inkl(\.|usiv[et]?)?|pluss|\+)\s*(\d+\s*%\s*)?(mva|moms|merverdiavgift)(\s*\))?/gi;
   function rettMva(t) {
     if (!C.ingenMva || !t) return t;
     var tt = String(t).replace(/\b(eks|ekskl|inkl)\.\s*(?=(mva|moms|merverdiavgift))/gi, "$1 ");
-    var deler = tt.match(/[^.!?]+[.!?]*\s*/g) || [tt], endret = false, ut = [];
+    var foer = tt;
+    tt = tt.replace(MVA_KLAUSUL, "\u0001");
+    var endret = tt !== foer, ut = [];
+    var deler = tt.match(/[^.!?]+[.!?]*\s*/g) || [tt];
     for (var i = 0; i < deler.length; i++) {
       var x = deler[i];
+      if (!/[a-zæøå0-9]/i.test(x)) continue;
+      if (x.indexOf("\u0001") >= 0) x = x.replace(/\u0001\s*/g, "").replace(/^(\s*)([a-zæøå])/, function (_, a, c) { return a + c.toUpperCase(); });
+      if (!/[a-zæøå0-9]/i.test(x)) continue;
       if (MVA_OK.test(x) || !MVA_PAASTAND.test(x)) { ut.push(x); continue; }
       endret = true;
       if (!/\d/.test(x) || MVA_REGNING.test(x)) continue;
@@ -185,7 +192,7 @@
       if (y.trim()) ut.push(y);
     }
     var r = ut.join("").replace(/\s{2,}/g, " ").trim();
-    if (endret) r = (r ? r + " " : "") + "Det kommer ingen mva i tillegg – " + C.navn + " er ikke mva-registrert.";
+    if (endret && !MVA_OK.test(r)) r = (r ? r + " " : "") + "Det kommer ingen mva i tillegg – " + C.navn + " er ikke mva-registrert.";
     return r || t;
   }
 
