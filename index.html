@@ -753,6 +753,6 @@ function lag(){W=c.width=c.offsetWidth*dpr;H=c.height=c.offsetHeight*dpr;var n=i
 function tegn(){x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v;f.s+=0.01+f.z*0.01;f.x+=Math.sin(f.s)*0.35*dpr;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;x.beginPath();x.fillStyle='rgba(255,250,240,'+f.a+')';x.arc(f.x,f.y,f.r,0,6.283);x.fill();if(f.z>0.8){x.beginPath();x.fillStyle='rgba(246,220,148,'+(f.a*0.18)+')';x.arc(f.x,f.y,f.r*3,0,6.283);x.fill()}}if(synlig)raf=requestAnimationFrame(tegn)}
 lag();addEventListener('resize',lag);c.classList.add('paa');new IntersectionObserver(function(e){synlig=e[0].isIntersecting;if(synlig){cancelAnimationFrame(raf);raf=requestAnimationFrame(tegn)}}).observe(c);raf=requestAnimationFrame(tegn)})();
 </script>
-<script src="/sekretaer.js" defer data-api="https://ai.mlfdigital.no" data-bedrift="mlf" data-navn="MLF Digital" data-tlf="466 30 507" data-epost="matssolvoldlarsen@gmail.com" data-lead="https://jarvis.mlfdigital.no/m/kontakt" data-farge="#d4a54a" data-bunn-mobil="84" data-forslag="Hva koster en nettside?|Hvordan jobber du?|Jeg vil ha en gratis demo"></script>
+<script src="/sekretaer.js" defer data-api="https://ai.mlfdigital.no" data-bedrift="mlf" data-ingen-mva="ja" data-navn="MLF Digital" data-tlf="466 30 507" data-epost="matssolvoldlarsen@gmail.com" data-lead="https://jarvis.mlfdigital.no/m/kontakt" data-farge="#d4a54a" data-bunn-mobil="84" data-forslag="Hva koster en nettside?|Hvordan jobber du?|Jeg vil ha en gratis demo"></script>
 </body>
 </html>

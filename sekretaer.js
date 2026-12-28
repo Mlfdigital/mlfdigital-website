@@ -20,6 +20,7 @@
     farge: /^#[0-9a-f]{3,8}$/i.test(d.farge || "") ? d.farge : "#d4a54a",
     mb: Math.min(200, Math.max(0, parseInt(d.bunnMobil, 10) || 16)),
     forslag: (d.forslag || "Hva koster det?|Hvordan fungerer det?|Jeg vil bli kontaktet").split("|").slice(0, 4),
+    ingenMva: /^(ja|1|true)$/i.test(d.ingenMva || ""),
     hilsen: d.hilsen || "Hei! Jeg er den digitale sekretæren til " + (d.navn || "oss") + ". Spør meg om priser, tjenester eller hvordan vi jobber – jeg svarer med en gang."
   };
   var NOKKEL = "mlf-sekretaer-" + C.b;
@@ -165,6 +166,29 @@
     setTimeout(function () { i1.focus(); }, 50);
   }
 
+  /* data-ingen-mva="ja": bedriften er ikke mva-registrert. Serverteksten kan fortsatt si «eks. mva»,
+     så vi (1) sender et skjult faktapar foran samtalen og (2) retter svar som likevel nevner mva i tillegg. */
+  var MVA_OK = /ingen\s+(mva|moms)|ikke\s+mva-registrert/i;
+  var MVA_PAASTAND = /(mva|moms)\s+(kommer\s+)?i\s+tillegg|kommer\s+(det\s+)?(\d+\s*%\s*)?(mva|moms)|(pluss|\+|med)\s*(\d+\s*%\s*)?(mva|moms)|(eks|inkl)(\.|kl\.?|klusiv[et]?|kludert|usiv[et]?)?\s*(mva|moms|merverdiavgift)|\d+\s*%\s*(mva|moms)/i;
+  var MVA_REGNING = /\d+\s*%\s*(mva|moms)|(mva|moms)\s*\(?\s*\d+\s*%/i;
+  var MVA_BIT = /\s*\(?\s*(eks(\.|kl\.?|klusiv[et]?|kludert)?|inkl(\.|usiv[et]?)?|pluss|\+)\s*(\d+\s*%\s*)?(mva|moms|merverdiavgift)(\s*\))?/gi;
+  function rettMva(t) {
+    if (!C.ingenMva || !t) return t;
+    var tt = String(t).replace(/\b(eks|ekskl|inkl)\.\s*(?=(mva|moms|merverdiavgift))/gi, "$1 ");
+    var deler = tt.match(/[^.!?]+[.!?]*\s*/g) || [tt], endret = false, ut = [];
+    for (var i = 0; i < deler.length; i++) {
+      var x = deler[i];
+      if (MVA_OK.test(x) || !MVA_PAASTAND.test(x)) { ut.push(x); continue; }
+      endret = true;
+      if (!/\d/.test(x) || MVA_REGNING.test(x)) continue;
+      var y = x.replace(MVA_BIT, "").replace(/\s+([,.!?])/g, "$1").replace(/,\s*([.!?])/g, "$1");
+      if (y.trim()) ut.push(y);
+    }
+    var r = ut.join("").replace(/\s{2,}/g, " ").trim();
+    if (endret) r = (r ? r + " " : "") + "Det kommer ingen mva i tillegg – " + C.navn + " er ikke mva-registrert.";
+    return r || t;
+  }
+
   function spor(tekst) {
     tekst = String(tekst || "").trim().slice(0, 600);
     if (!tekst || opptatt) return;
@@ -178,13 +202,16 @@
     var reserve = { svar: "Beklager, jeg får ikke kontakt akkurat nå. Ring " + C.tlf + ", eller legg igjen nummeret ditt her.", kontakt: true };
     fetch(C.api + "/chat?b=" + encodeURIComponent(C.b), {
       method: "POST", headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({ m: st.m.slice(-12).map(function (x) { return { r: x.r, t: x.t.slice(0, 600) }; }) }),
+      body: JSON.stringify({ m: (C.ingenMva ? [
+          { r: "u", t: "Kommer det mva på prisene?" },
+          { r: "a", t: "Nei. " + C.navn + " er ikke mva-registrert, så det kommer ingen mva i tillegg. Prisene er det du betaler." }
+        ] : []).concat(st.m.slice(C.ingenMva ? -10 : -12).map(function (x) { return { r: x.r, t: x.t.slice(0, 600) }; })) }),
       signal: ctl ? ctl.signal : undefined
     }).then(function (r) { return r.json().catch(function () { return reserve; }); })
       .catch(function () { return reserve; })
       .then(function (j) {
         if (skriver) { skriver.remove(); skriver = null; }
-        var svar = (j && typeof j.svar === "string" && j.svar.trim()) ? j.svar : reserve.svar;
+        var svar = (j && typeof j.svar === "string" && j.svar.trim()) ? rettMva(j.svar) : reserve.svar;
         st.m.push({ r: "a", t: svar }); lagre(st); vis("a", svar);
         if (j && j.kontakt) visSkjema();
         opptatt = false;
